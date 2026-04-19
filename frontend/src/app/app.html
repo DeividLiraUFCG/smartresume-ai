@@ -1,0 +1,40 @@
+<div class="container">
+  <h1>SmartResume AI</h1>
+  <p class="subtitle">Análise inteligente de textos com Angular + Python + Ollama</p>
+
+  <textarea
+    [(ngModel)]="text"
+    placeholder="Cole aqui o texto para análise..."
+    rows="10"
+  ></textarea>
+
+  <button (click)="analyzeText()" [disabled]="loading">
+    {{ loading ? 'Analisando...' : 'Analisar' }}
+  </button>
+
+  <div *ngIf="result" class="results">
+    <div class="card">
+      <h2>Resumo</h2>
+      <p>{{ result.summary }}</p>
+    </div>
+
+    <div class="card">
+      <h2>Categoria</h2>
+      <p>{{ result.category }}</p>
+    </div>
+
+    <div class="card">
+      <h2>Pontos-chave</h2>
+      <ul>
+        <li *ngFor="let point of result.key_points">
+          {{ point }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Recomendação</h2>
+      <p>{{ result.recommendation }}</p>
+    </div>
+  </div>
+</div>
